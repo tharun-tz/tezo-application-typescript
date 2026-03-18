@@ -1,0 +1,794 @@
+@import url("https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css");
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Roboto", sans-serif;
+}
+body {
+    background: #fcfcfc;
+    color: #333;
+}
+.bg-container{
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    z-index: 0;
+    gap: 0.1rem;
+    padding: 0.5rem;
+    padding-top: 0 !important;
+}
+.top-section{
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 1.2rem;
+    position: fixed;
+    padding-left: 0.5rem;
+    z-index: 100;
+    width: 99%;
+    background-color: #fcfcfc;
+    
+}
+.bottom-section{
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+}
+.vertical-section{
+    position: fixed;
+    height: 88vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-color: #ffffff;
+    padding-top: 1rem;
+    padding-left: 1rem;
+    margin-top: 5rem;
+}
+.main{
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    width: 100%;
+    background-color: #fbfeff;
+    padding-left: 1rem;
+    padding-top: 1rem;
+    margin-left: 14.5rem;
+    margin-top: 5rem;
+    z-index: 0;
+}
+.logo-section{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    width: 15.7rem;
+    margin-left: 0.5rem;
+    background-color: #ffff;
+    height: 4.7rem;
+    padding-top: 1rem;
+}
+.nav-label{
+    color: #c7c7c8;
+    font-size: 0.8rem;
+}
+.nav-label1{
+    color: #c7c7c8;
+    font-size: 0.8rem;
+    margin-top: -0.5rem;
+    margin-bottom: 1.5rem;
+}
+.nav-item{
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    color: rgb(51, 50, 50);
+    position: relative;
+    margin-bottom: 0.1rem;
+    gap: 1rem;
+}
+.nav-item-text{
+    margin-top: 0.1rem;
+    font-size: 0.8rem;
+    color: #525455;
+    font-weight: 500;
+    margin-left: -0.3rem;
+}
+.nav-item-hover{
+    color: #F44848;
+    display: flex;
+    justify-content: start;
+    background-color: #FEE9E9;
+    height: 2.5rem;
+    width: 96%;
+    margin-left: -0.5rem;
+    border-radius: 5px;
+    margin-bottom: 1.9rem;
+    align-items: center;
+}
+.hover{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+.nav-hover-text{
+    margin-left: 0.7rem;
+    margin-top: 0.9rem;
+    font-size: 0.8rem;
+    color:#F44848;
+    font-weight: 500;
+}
+.nav-item-text a{
+    color: #525455;
+}
+.anchor{
+    margin-top: -0.2rem;
+}
+.hover-card{
+    height: 2.5rem;
+    width: 0.3rem;
+    background: #F44848;
+    border-top-left-radius: 4px;
+    border-bottom-left-radius: 4px;
+    margin-right: -0.1rem;
+}
+.right-arrow-hover{
+    position: absolute;
+    right: 0;
+    margin-right: 1rem;
+    margin-top: -0.1rem;
+    color: #898e91;
+}
+.right-arrow{
+    position: absolute;
+    right: 0;
+    margin-right: 1rem;
+    margin-top: -0.2rem;
+    color: #898e91;
+}
+
+.update-card{
+    height: 8rem;
+    background-color: #FEF6F6;
+    border-radius: 5px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0.4rem;
+}
+.update-card h5{
+    color: #F44848;
+    font-size: 0.8rem;
+    padding: 0.3rem;
+}
+.update-card p{
+    color: #BCBCBC;
+    font-size: 0.7rem;
+    width: 12rem;
+    padding-left: 0.2rem;
+}
+.buttons{
+    display: flex;
+    flex-direction: row;
+    justify-content: start;
+    align-items: center;
+    margin-top: -0.1rem;
+    gap: 10px;
+}
+.dismiss-btn{
+    height: 2rem;
+    width: 4.5rem;
+    color: #F44848;
+    background-color: #FEE9E9;
+    border-radius: 0.4rem;
+    border: none;
+    font-size: 0.8rem;
+}
+.accept-btn{
+    height: 2rem;
+    width: 4.5rem;
+    background-color: #F44848;
+    color: #FEE9E9;
+    border-radius: 0.4rem;
+    border: none;
+    font-size: 0.8rem;
+}
+.nav-item img{
+    height: 1.2rem;
+    width: 1.2rem;
+}
+.roles-icon{
+    margin-left: 0.4rem;
+    height: 1.2rem;
+    width: 1.3rem;
+}
+.navbar{
+    font-size: 1rem;
+    color: #333;
+    position: relative;
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    width: 100%;
+    height: 3.5rem;
+    border-radius: 0.5rem;
+    box-shadow: 1px 1px 5px rgba(0,0,0,0.1);
+    border: none;
+    margin-top: 1rem;
+    background-color: #ffff;
+}
+.tezo-logo{
+    height: 2rem;
+    margin-top: 1rem;
+}
+.horizontal-nav{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+.search{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    
+}
+.icons{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 0.1rem;
+    margin-top: 0.1rem;
+}
+.input-box{
+    border: none;
+    outline: none;
+    margin-left: 0.5rem;
+}
+.nav-logos{
+    z-index: 1;
+    display: flex;
+    height: 1.7rem;
+    width: 1.7rem;
+}
+.delete-section{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+.handle-icon{
+    height: 2rem;
+    width: 2rem;
+    margin-top: 1rem;
+    margin-right: -0.8rem;
+    cursor: pointer;
+}
+
+.search-icon{
+    height: 1.3rem;
+    width: 1.3rem;
+    margin-top: -0.1rem;
+}
+.icon4{
+    z-index: 5;
+    right: 0;
+    position: relative;
+    margin-left: 1rem;
+}
+.admin-pic{
+    background-size: cover;
+    background-image: url(/assets/admin.jpg);
+    height: 2rem;
+    width: 2rem;
+    border-radius: 50%;
+    margin-top: -0.5rem;
+    margin-left: 1rem;
+    background-position: center;
+}
+
+.online-card{
+    background: #018e0f;
+    border-width: 2px;
+    border-style: solid;
+    border-color: #fcfcfc;
+    height: 0.8rem;
+    width: 0.8rem;
+    border-radius: 60%;
+    position: relative;
+    z-index: 4;
+    margin-left: -0.8rem;
+    margin-bottom: -0.9rem;
+}
+.admin{
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    align-items: center;
+    position: relative;
+}
+.admin-name{
+    font-size: 0.7rem;
+    color: #333;
+    z-index: 2;
+    margin-bottom: -0.1rem;
+}
+.admin-role{
+    font-size: 0.7rem;
+    font-weight: bold;
+    color: black;
+    z-index: 3;
+    margin-bottom: 0.5rem;
+    margin-left: -2rem;
+    margin-top: 0.1rem;
+}
+
+
+.handle-pic {
+    position: absolute;
+    left: -36px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    z-index: 500;
+    cursor: pointer;
+    /* transition: transform 0.3s ease; */
+
+}
+.rotate {
+    transform: translateY(-50%) rotate(180deg);
+}
+
+
+/* Page header */
+.page-header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    margin-top: 0.5rem;
+}
+
+.page-header p {
+    margin-top: 2px;
+    color: #B0B8C0;
+    font-size: 14px;
+}
+
+.role-text h5{
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: #5e5b5b;
+}
+
+.actions {
+    display: flex;
+    gap: 5px;
+}
+
+.actions button {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Buttons */
+.apply-btn {
+    height: 1.7rem;
+    width: 3.5rem;
+    background-color: #F44848;
+    font-size: 0.8rem;
+    color: #fcfcfc;
+    border-style: none;
+    border-radius: 3px;
+    margin-right: 0.8rem;
+}
+
+.add-role-btn{
+    height: 2.1rem;
+    width: 10rem;
+    background-color: #F44848;
+    color: #fcfcfc;
+    border-radius: 0.5rem;
+    border: none;
+    font-size: 0.7rem;
+    padding-left: 1rem;
+}
+.export-btn{
+    height: 2rem;
+    width: 6rem;
+    background-color: transparent;
+    color: #787777;
+    border-radius: 0.3rem;
+    border-style: solid;
+    border-width: 1px;
+    border-color: #787777;
+    margin-right: 0.5rem;
+    font-size: 0.7rem;
+    padding-left: 0.5rem;
+    margin-top: 0.1rem;
+}
+.export-btn img{
+    height: 1rem;
+    width: 1rem;
+    margin-left: 0.5rem;
+    margin-right: 0rem;
+    margin-top: -0.1rem;
+}
+
+.btn-primary-employee {
+    height: 2.1rem;
+    width: 10rem;
+    background-color: #F44848;
+    color: #fcfcfc;
+    border-radius: 0.5rem;
+    border: none;
+    font-size: 0.7rem;
+}
+
+.btn-outline {
+    height: 2rem;
+    width: 6rem;
+    background-color: transparent;
+    color: #787777;
+    border-radius: 0.3rem;
+    border-style: solid;
+    border-width: 1px;
+    border-color: #787777;
+    margin-right: 0.5rem;
+    font-size: 0.7rem;
+}
+
+.btn-danger {
+    height: 1.7rem;
+    width: 4rem;
+    border-radius: 0.3rem;
+    border: none;
+    background-color: #F44848 !important;
+    color: #fcfcfc;
+    font-size: 0.7rem;
+    margin-left: 0.5rem;
+    margin-top: 0.1rem;;
+    opacity: 0.5;
+}
+
+.btn-light {
+    background: #fff;
+    border: 1px solid #ddd;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    color: #F55575;
+    background-color: #FDE6E6;
+    border: none;
+}
+
+/* Alphabet filter */
+.alphabet-filter {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.letters {
+    display: flex;
+    gap: 8.1px;
+    flex-wrap: wrap;
+}
+
+.letters span {
+    width: 39px;
+    height: 39px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    background: #f1f3f5;
+    font-size: 13px;
+    cursor: pointer;
+    color: #8996A6;
+}
+
+.letters span.active {
+    background: #e53935;
+    color: #fff;
+}
+
+/* Filters */
+.filters {
+    height: 2.7rem;
+    background-color: #fcf2f2;
+    border-width: 1px;
+    border-style: solid;
+    border-color: #ffc0c0;
+    border-radius: 5px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.filter-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.filter-left select {
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 10px;
+    cursor: pointer;
+    border-color: #FBCBCB;
+    height: 28px;
+    color: #8892A6;
+}
+
+.filter-text {
+    color: #F44848;
+    padding: 5px;
+    font-size: 14px;
+}
+
+.filter-right {
+    display: flex;
+    gap: 1px;
+}
+
+.filter-text {
+    color: #F44848;
+    padding: 5px;
+}
+
+.btn-reset {
+    height: 1.7rem;
+    width: 3.5rem;
+    color: #F44848;
+    font-size: 0.8rem;
+    background-color: #fcfcfc;
+    border-width: 1px;
+    border-color: #F44848;
+    border-style: solid;
+    border-radius: 3px;
+    margin-right: 0.8rem;
+}
+
+.bi-filter {
+    color: #F44848;
+    font-size: 18px;
+    margin-left: -6px;
+    padding-right: 5px;
+    margin-top: 3px;
+}
+
+/* Table */
+.table-wrapper {
+    background: #fafafc;
+    border-radius: 10px;
+    box-shadow: 0px 2px 4px 1px rgba(0, 0, 0, 0.2);
+}
+
+.table-actions {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.bi-chevron-expand {
+    margin-left: 5px;
+    color: #6A6A6B;
+    cursor: pointer;
+
+}
+
+table {
+    width: 100%;
+    border-collapse: separate;
+}
+
+.table-add {
+    margin-right: 1rem;
+}
+
+.actions-row td {
+    border-radius: 8px 8px 0 0;
+    padding-top: 12px;
+    overflow: hidden;
+}
+.profile-pic{
+    background-size: cover;
+    height: 2rem;
+    width: 2rem;
+    border-radius: 50%;
+    margin: 0.5rem;
+    margin-top: 0.3rem;
+    background-position: center;
+}
+.profile-1{
+    background-image: url(/assets/admin.jpg);
+}
+.profile-2{
+    background-image: url(/assets/picture-1.jpg);
+}
+.profile-3{
+    background-image: url(/assets/picture-2.jpg);
+}
+.profile-4{
+    background-image: url(/assets/picture-3.jpg);
+}
+
+th,
+td {
+    padding: 10px;
+    padding-left: 20px;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+    text-align: left;
+}
+
+th {
+    font-weight: 600;
+    color: #666;
+    font-size: 11px;
+}
+
+table {
+    border-collapse: collapse;
+}
+
+tbody tr:hover {
+    background: #FFF4F4;
+}
+
+tbody tr.selected {
+    background: #fff3f3;
+}
+
+.bi-three-dots {
+    cursor: pointer;
+}
+
+.user-cell {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.user-cell div {
+    display: flex;
+    flex-direction: column;
+}
+
+.user-cell strong {
+    font-size: 13px;
+    color: #333;
+}
+
+.user-cell small {
+    font-size: 12px;
+    color: #999;
+}
+
+
+.status.active {
+    background: #e6f4ea;
+    color: #2e7d32;
+    padding: 6px 12px;
+    border-radius: 2px;
+    font-size: 12px;
+    display: inline-block;
+}
+
+
+.custom-multiselect {
+    position: relative;
+    width: 90px;
+    font-size: 11px;
+}
+
+.select-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 8px;
+    border: 1px solid #ffc0c0;
+    background: #fcfcfc;
+    border-radius: 6px;
+    cursor: pointer;
+    color: #868080;
+}
+
+.select-box i {
+    font-size: 12px;
+}
+
+.checkboxes {
+    display: none;
+    position: absolute;
+    top: 110%;
+    left: 0;
+    width: 100%;
+    background: #fcf2f2;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    padding: 8px;
+    max-height: 150px;
+    overflow-y: auto;
+    z-index: 999;
+    box-shadow: 1px 2px 9px rgba(0, 0, 0, 0.2);
+}
+.checkboxes:hover{
+    transition: transform 2.5s ease-in ;
+    transform: translateY(0);
+    transition-delay: 0.5s;
+}
+.checkboxes1 {
+    width: 7rem;
+}
+
+.checkboxes label {
+    display: block;
+    margin-bottom: 5px;
+    cursor: pointer;
+}
+
+.custom-multiselect.open .checkboxes {
+    display: block;
+}
+
+.checkboxes input {
+    cursor: pointer;
+}
+
+.vertical-section{
+  width: 14.5rem;
+  transition: width 0.3s ease;
+}
+
+.vertical-section.collapsed{
+  width: 3rem;
+}
+
+.vertical-section.collapsed .nav-item-text,
+.vertical-section.collapsed .nav-hover-text,
+.vertical-section.collapsed .right-arrow,
+.vertical-section.collapsed .nav-label,
+.vertical-section.collapsed .nav-label1,
+.vertical-section.collapsed .update-card{
+  display: none;
+}
+.vertical-section.collapsed .nav-item img{
+    margin-bottom: 1rem;
+}
+.vertical-section.collapsed .hover{
+    margin-bottom: -0.5rem;
+}
+
+.vertical-section.collapsed .nav-item .nav-item-img{
+    margin-top: 0.3rem;
+}
+
+.main{
+  margin-left:14.6rem;
+  transition: margin-left 0.3s ease;
+}
+
+.main.expanded{
+  margin-left:4rem;
+}
+
+.handle-icon{
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.handle-icon1{
+  transform: rotate(180deg);
+}

@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+ 
+    "target": "ES2022",                    
+    "module": "es2022",                    
+    "lib": ["dom","ES2022","dom.iterable", "ES2016.Array.include"],  
+ 
+    "strict": false,
+ 
+    "sourceMap": true,
+ 
+    "skipLibCheck": true,
+
+    
+ 
+  }
+}

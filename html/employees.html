@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employees</title>
+    <link rel="icon" type="image/png" href="../assets/tezo.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/employees.css">
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>                
+
+</head>
+
+<body>
+    <div class="bg-container">
+        <section class="top-section">
+            <div class="logo-section" id="logoSection">
+                <img class="tezo-logo" id="tezoLogo" src="/assets/tezo-logo.png"/>
+                <img src="/assets/handle.png" class="nav-logos handle-icon" id="handleIcon" onclick="hideHandle()"/>
+            </div>
+            <nav class="navbar">
+                
+                <div class="horizontal-nav">
+                    <div class="search">
+                        <img src="/assets/bx-search.png" class="nav-logos search-icon"/>
+                        <input  class="input-box" type="search" placeholder="Search"/>
+                    </div>
+                    <div class="icons">
+                        <img src="/assets/icon-button.png" class="nav-logos button-icon"/>
+                        <img src="/assets/icon-1.png" class="nav-logos icon1"/>
+                        <img src="/assets/icon-2.png" class="nav-logos icon2"/>
+                        <img src="/assets/icon-3.png" class="nav-logos icon3"/>
+                        <div class="admin-pic"></div>
+                        <div class="online-card"></div>
+                        <div class="admin">
+                            <p class="admin-name">Jhon Abraham</p>
+                            <p class="admin-role">Admin</p>
+                        </div>
+                        <i class="bi bi-chevron-down icon4"></i>
+                    </div>
+                </div>
+            </nav>
+        </section>
+        <section class="bottom-section">
+            <div id="vertical" class="vertical-section">
+                <div class="top" id="top">
+                    
+                    <p class="nav-label">ALL</p>
+                    <div class="nav-item">
+                        <img src="/assets/horizontal-nav/dashboard.svg" class="nav-item-img"/>
+                        <p class="nav-item-text">Dashboard</p>
+                    </div>
+                    <div class="hover">
+                        <div class="nav-item-hover">
+                            <img src="/assets/horizontal-nav/employees.svg" class="roles-icon"/>
+                            <p class="nav-hover-text">Employees</p> 
+                        </div>
+                        <div class="hover-card"></div>
+                    </div>
+                    <p class="nav-label1">ROLE / USER MANAGEMENT</p>
+                    <div class="nav-item">
+                        <img src="/assets/horizontal-nav/roles.svg"/></a>
+                        <p class="nav-item-text"> Roles</a></p>
+                        <i class="bi bi-chevron-right right-arrow right-arrow-hover"></i></a>
+                    </div>
+                    <div class="nav-item">
+                        <img src="/assets/horizontal-nav/assign-user.svg"/>
+                        <p class="nav-item-text">Access Rights</p>
+                        <i class="bi bi-chevron-right right-arrow"></i>
+                    </div>
+                </div>
+                <div class="bottom">
+                    <div class="update-card" id="updateCard">
+                        <h5>Install new update 2.3.1A</h5>
+                        <p>Allow to launch the new update for the AD application</p>
+                        <div class="buttons">
+                            <button class="dismiss-btn">Dismiss</button>
+                            <button class="accept-btn">Accept</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+     
+        <!-- Main -->
+        <main class="main">
+            <!-- Page header -->
+            <section class="page-header">
+                <div class="role-text">
+                    <h5>Employees</h5>
+                    <p>Find all of your company's employee accounts and their associated roles.</p>
+                </div>
+
+                <div class="actions">
+                    <button class="export-btn" onclick="exportTableToExcel('Employees.xlsx')">
+                        <img src="../assets/interface/export.svg" alt="interfaceimage-export">
+                        EXPORT
+                    </button>
+                    <button class="add-role-btn" onclick="goToAddEmployee()">
+                        <img src="../assets/interface/add.svg" alt="interfaceimage-Add">
+                        ADD EMPLOYEE
+                    </button>
+                </div>
+            </section>
+
+            <!-- Alphabet filter -->
+            <section class="alphabet-filter">
+                <!-- <img src="../assets/vector.png" alt="vector-image"> -->
+                <i class="bi bi-funnel" id="alphabetFilterIcon"></i>
+                <div class="letters">
+                    <span>A</span><span>B</span><span>C</span><span>D</span>
+                    <span>E</span><span>F</span><span>G</span><span>H</span>
+                    <span>I</span><span>J</span><span>K</span><span>L</span>
+                    <span>M</span><span>N</span><span>O</span><span>P</span>
+                    <span>Q</span><span>R</span><span>S</span><span>T</span>
+                    <span>U</span><span>V</span><span>W</span><span>X</span>
+                    <span>Y</span><span>Z</span>
+                </div>
+            </section>
+
+            <!-- Filters -->
+            <section class="filters">
+                <div class="filter-left">
+                    <span class="filter-text">Filter</span><i class="bi bi-filter"></i>
+                    <div class="custom-multiselect status-filter">
+                        <div class="select-box">
+                            <span class="selected-text" data-default="Status">Status</span>
+                            <i class="bi bi-chevron-down"></i>
+                        </div>
+                        <div class="checkboxes">
+                            <label><input type="checkbox" value="Active" data-type="status"> Active</label>
+                            <label><input type="checkbox" value="Inactive" data-type="status"> Inactive</label>
+                        </div>
+                    </div>
+
+
+                    <div class="custom-multiselect location-filter">
+                        <div class="select-box">
+                            <span class="selected-text" data-default="Location">Location</span>
+                            <i class="bi bi-chevron-down"></i>
+                        </div>
+                        <div class="checkboxes">
+                            <label><input type="checkbox" value="Hyderabad" data-type="location"> Hyderabad</label>
+                            <label><input type="checkbox" value="Bengaluru" data-type="location"> Bengaluru</label>
+                            <label><input type="checkbox" value="Chennai" data-type="location"> Chennai</label>
+                            <label><input type="checkbox" value="Pune" data-type="location"> Pune</label>
+                            <label><input type="checkbox" value="Mumbai" data-type="location"> Mumbai</label>
+                        </div>
+                    </div>
+
+
+                    <div class="custom-multiselect department-filter">
+                        <div class="select-box">
+                            <span class="selected-text" data-default="Department">Department</span>
+                            <i class="bi bi-chevron-down"></i>
+                        </div>
+                        <div class="checkboxes checkboxes1">
+                            <label><input type="checkbox" value="Product Engg" data-type="department"> Product Engg</label>
+                            <label><input type="checkbox" value="IT" data-type="department"> IT</label>
+                            <label><input type="checkbox" value="UIUX" data-type="department"> UIUX</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="filter-right">
+                    <button type="button" class="btn-reset">Reset</button>
+                    <button type="button" class="apply-btn">Apply</button>
+                </div>
+            </section>
+
+            <!-- Table -->
+            <section class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr class="actions-row">
+                            <td colspan="12">
+                                <div class="table-actions">
+                                    <div>
+                                        <img src="../assets/arrow-turn-left-down.png" alt="arrow-turn-left">
+                                        <button class="btn-danger" id="deleteBtn" disabled>Delete</button>
+                                    </div>
+                                    <div>
+                                        <img src="../assets/table-add.png" class="table-add" alt="table-img">
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th><input type="checkbox" class="row-checkbox" id="selectAll"></th>
+                            <th>USER<i class="bi bi-chevron-expand"></i></th>
+                            <th>LOCATION<i class="bi bi-chevron-expand"></i></th>
+                            <th>DEPARTMENT<i class="bi bi-chevron-expand"></i></th>
+                            <th>ROLE<i class="bi bi-chevron-expand"></i></th>
+                            <th>EMP NO<i class="bi bi-chevron-expand"></i></th>
+                            <th>STATUS<i class="bi bi-chevron-expand"></i></th>
+                            <th>JOIN DT<i class="bi bi-chevron-expand"></i></th>
+                            <th><i class="bi bi-three-dots"></i></th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                    </tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // function goToAddEmployee() {
+        //     window.location.href = "../html/add-employee.html";
+        // }
+    </script>
+    <script type="module" src="/script/employees.js" defer></script>
+    <script type="module" src="/script/add-employee.js"></script>
+    <script type="module" src="/script/common.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Employee</title>
+    <link rel="icon" type="image/png" href="../assets/tezo.png">
+    <link rel="stylesheet" href="/css/employees.css">
+    <link rel="stylesheet" href="/css/add-employee.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">                
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+</head>
+
+<body>
+
+    <div class="bg-container">
+        <section class="top-section">
+            <div class="logo-section" id="logoSection">
+                <img class="tezo-logo" id="tezoLogo" src="/assets/tezo-logo.png"/>
+                <img src="/assets/handle.png" class="nav-logos handle-icon" id="handleIcon" onclick="hideHandle()"/>
+            </div>
+            <nav class="navbar">
+                
+                <div class="horizontal-nav">
+                    <div class="search">
+                        <img src="/assets/bx-search.png" class="nav-logos search-icon"/>
+                        <input  class="input-box" type="search" placeholder="Search"/>
+                    </div>
+                    <div class="icons">
+                        <img src="/assets/icon-button.png" class="nav-logos button-icon"/>
+                        <img src="/assets/icon-1.png" class="nav-logos icon1"/>
+                        <img src="/assets/icon-2.png" class="nav-logos icon2"/>
+                        <img src="/assets/icon-3.png" class="nav-logos icon3"/>
+                        <div class="admin-pic"></div>
+                        <div class="online-card"></div>
+                        <div class="admin">
+                            <p class="admin-name">Jhon Abraham</p>
+                            <p class="admin-role">Admin</p>
+                        </div>
+                        <i class="bi bi-chevron-down icon4"></i>
+                    </div>
+                </div>
+            </nav>
+        </section>
+        <section class="bottom-section">
+            <div id="vertical" class="vertical-section">
+                <div class="top" id="top">
+                    
+                    <p class="nav-label">ALL</p>
+                    <div class="nav-item">
+                        <img src="/assets/horizontal-nav/dashboard.svg" class="nav-item-img"/>
+                        <p class="nav-item-text">Dashboard</p>
+                    </div>
+                    <a href="/html/employees.html"><div class="hover">
+                        <div class="nav-item-hover">
+                            <img src="/assets/horizontal-nav/employees.svg" class="roles-icon"/>
+                            <p class="nav-hover-text">Employees</p> 
+                        </div>
+                        <div class="hover-card"></div>
+                    </div></a>
+                    <p class="nav-label1">ROLE / USER MANAGEMENT</p>
+                    <div class="nav-item">
+                        <a class="anchor"><img src="/assets/horizontal-nav/roles.svg"/></a>
+                        <p class="nav-item-text">Roles</p>
+                        <a><i class="bi bi-chevron-right right-arrow right-arrow-hover"></i></a>
+                    </div>
+                    <div class="nav-item">
+                        <img src="/assets/horizontal-nav/assign-user.svg"/>
+                        <p class="nav-item-text">Access Rights</p>
+                        <i class="bi bi-chevron-right right-arrow"></i>
+                    </div>
+                </div>
+                <div class="bottom">
+                    <div class="update-card" id="updateCard">
+                        <h5>Install new update 2.3.1A</h5>
+                        <p>Allow to launch the new update for the AD application</p>
+                        <div class="buttons">
+                            <button class="dismiss-btn">Dismiss</button>
+                            <button class="accept-btn">Accept</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        <main class="main">
+            <section class="page-header">
+                <div>
+                    <h2>Add Employee</h2>
+                    <p>Create a new employee account.</p>
+                </div>
+            </section>
+
+            <section class="form-wrapper">
+
+                <form id="addEmployeeForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label>First Name<sup>*</sup></label>
+                            <input type="text" id="firstName" name="firstName" placeholder="Enter First Name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Last Name<sup>*</sup></label>
+                            <input type="text" id="lastName" name="lastName" placeholder="Enter Last Name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Email ID<sup>*</sup></label>
+                            <input type="email" id="email" name="email" placeholder="Enter Email Id" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Employee ID<sup>*</sup></label>
+                            <input type="text" id="empId" name="empId" placeholder="Enter Employee Id" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Joining Date<sup>*</sup></label>
+                            <input type="date" id="joiningDate" name="joiningDate" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Location</label>
+                            <select name="location">
+                                <option>Hyderabad</option>
+                                <option>Bengaluru</option>
+                                <option>Chennai</option>
+                                <option>Pune</option>
+                                <option>Mumbai</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Department</label>
+                            <select name="department">
+                                <option>IT</option>
+                                <option>Product Engg</option>
+                                <option>UIUX</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Role</label>
+                            <input type="text" id="role" name="role" placeholder="Enter Role">
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="reset" class="btn-light">Cancel</button>
+                        <button type="submit" class="btn-primary">Save Employee</button>
+                    </div>
+
+                </form>
+
+            
+                <div id="successMessage" class="success-message">
+                    <i class="bi bi-check-circle-fill"></i>
+                    Employee added successfully!
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+    <script type="module" src="/script/add-employee.js"></script>
+    <script src="/script/common.js"></script>
+</body>
+
+</html>
